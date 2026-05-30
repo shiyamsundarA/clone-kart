@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Flipkart – India's Online Marketplace</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- ============================================================
+     TOP BAR
+============================================================ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span class="topbar-left">
+      <i class="fas fa-tag"></i> Get <strong>Extra 10% Off</strong> on prepaid orders &nbsp;|&nbsp;
+      <i class="fas fa-truck"></i> Free delivery on orders above ₹499
+    </span>
+    <span class="topbar-right">
+      <i class="fas fa-phone-alt"></i> 1800-208-9898 &nbsp;|&nbsp;
+      <a href="#">Sell on Flipkart</a> &nbsp;|&nbsp;
+      <a href="#">Become a Supplier</a>
+    </span>
+  </div>
+</div>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<header class="navbar" id="mainNavbar">
+  <div class="nav-container">
+
+    <!-- Logo -->
+    <div class="nav-logo" onclick="resetAll()">
+      <div class="logo-flip">
+        <span class="logo-f">F</span><span class="logo-rest">lipkart</span>
+      </div>
+      <div class="logo-sub"><span class="logo-explore">Explore</span> <span class="logo-plus">Plus</span> <i class="fas fa-star logo-star"></i></div>
+    </div>
+
+    <!-- Search -->
+    <div class="nav-search">
+      <i class="fas fa-search search-icon-left"></i>
+      <input type="text" id="searchInput" placeholder="Search for Products, Brands and More" autocomplete="off"/>
+      <button class="search-btn" onclick="handleSearch()">Search</button>
+    </div>
+
+    <!-- Location -->
+    <div class="nav-location" onclick="toggleLocation()">
+      <i class="fas fa-map-marker-alt loc-icon"></i>
+      <div class="loc-text">
+        <span class="loc-label">Deliver to</span>
+        <span class="loc-city" id="locCity">Madurai 625001</span>
+      </div>
+      <i class="fas fa-chevron-down loc-arrow"></i>
+    </div>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <div class="nav-item" onclick="toggleLoginModal()">
+        <i class="fas fa-user-circle nav-icon"></i>
+        <div class="nav-item-text">
+          <span class="nav-label">Login</span>
+          <span class="nav-sub">Account <i class="fas fa-caret-down"></i></span>
+        </div>
+      </div>
+      <div class="nav-item" onclick="showOrders()">
+        <i class="fas fa-box-open nav-icon"></i>
+        <div class="nav-item-text">
+          <span class="nav-label">Returns</span>
+          <span class="nav-sub">& Orders</span>
+        </div>
+      </div>
+      <div class="nav-item nav-wishlist" onclick="showWishlistPage()">
+        <i class="fas fa-heart nav-icon"></i>
+        <div class="nav-item-text">
+          <span class="nav-label">Wishlist</span>
+          <span class="nav-sub" id="wishBadge">0 items</span>
+        </div>
+      </div>
+      <div class="nav-item nav-cart-btn" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart nav-icon"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+        <div class="nav-item-text">
+          <span class="nav-label">Cart</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ---- Category Bar ---- -->
+  <div class="category-bar">
+    <div class="cat-scroll" id="catScroll">
+      <a href="#" class="cat-item active" data-cat="For You" onclick="filterCat(this,'For You')">
+        <div class="cat-icon-wrap"><i class="fas fa-star"></i></div><span>For You</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Fashion" onclick="filterCat(this,'Fashion')">
+        <div class="cat-icon-wrap"><i class="fas fa-tshirt"></i></div><span>Fashion</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Mobiles" onclick="filterCat(this,'Mobiles')">
+        <div class="cat-icon-wrap"><i class="fas fa-mobile-alt"></i></div><span>Mobiles</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Beauty" onclick="filterCat(this,'Beauty')">
+        <div class="cat-icon-wrap"><i class="fas fa-spa"></i></div><span>Beauty</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Electronics" onclick="filterCat(this,'Electronics')">
+        <div class="cat-icon-wrap"><i class="fas fa-laptop"></i></div><span>Electronics</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Home" onclick="filterCat(this,'Home')">
+        <div class="cat-icon-wrap"><i class="fas fa-couch"></i></div><span>Home</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Appliances" onclick="filterCat(this,'Appliances')">
+        <div class="cat-icon-wrap"><i class="fas fa-blender"></i></div><span>Appliances</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Toys" onclick="filterCat(this,'Toys')">
+        <div class="cat-icon-wrap"><i class="fas fa-gamepad"></i></div><span>Toys, Baby</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Grocery" onclick="filterCat(this,'Grocery')">
+        <div class="cat-icon-wrap"><i class="fas fa-apple-alt"></i></div><span>Food & H.</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Automotive" onclick="filterCat(this,'Automotive')">
+        <div class="cat-icon-wrap"><i class="fas fa-car"></i></div><span>Auto Acc.</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Sports" onclick="filterCat(this,'Sports')">
+        <div class="cat-icon-wrap"><i class="fas fa-running"></i></div><span>Sports &…</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Books" onclick="filterCat(this,'Books')">
+        <div class="cat-icon-wrap"><i class="fas fa-book"></i></div><span>Books &…</span>
+      </a>
+      <a href="#" class="cat-item" data-cat="Furniture" onclick="filterCat(this,'Furniture')">
+        <div class="cat-icon-wrap"><i class="fas fa-chair"></i></div><span>Furniture</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================
+     LOCATION DROPDOWN
+============================================================ -->
+<div class="location-dropdown" id="locationDropdown">
+  <div class="loc-dd-header"><h4>Choose your delivery location</h4><button onclick="toggleLocation()"><i class="fas fa-times"></i></button></div>
+  <div class="loc-input-row">
+    <input type="text" id="pinInput" placeholder="Enter Pincode" maxlength="6"/>
+    <button onclick="applyPin()">Apply</button>
+  </div>
+  <div class="loc-popular">
+    <p>Popular Cities:</p>
+    <div class="loc-chips">
+      <span onclick="setCity('Madurai','625001')">Madurai</span>
+      <span onclick="setCity('Chennai','600001')">Chennai</span>
+      <span onclick="setCity('Mumbai','400001')">Mumbai</span>
+      <span onclick="setCity('Delhi','110001')">Delhi</span>
+      <span onclick="setCity('Bangalore','560001')">Bangalore</span>
+      <span onclick="setCity('Hyderabad','500001')">Hyderabad</span>
+      <span onclick="setCity('Kolkata','700001')">Kolkata</span>
+      <span onclick="setCity('Pune','411001')">Pune</span>
+    </div>
+  </div>
+</div>
+<div class="loc-overlay" id="locOverlay" onclick="toggleLocation()"></div>
+
+<!-- ============================================================
+     HERO BANNERS
+============================================================ -->
+<section class="hero-section">
+  <div class="hero-inner">
+    <!-- Main Carousel -->
+    <div class="carousel-wrap">
+      <button class="car-btn car-prev" onclick="moveSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="car-track" id="carTrack">
+        <div class="car-slide s1">
+          <div class="slide-txt">
+            <p class="slide-tag">GRWM SALE</p>
+            <h2>60–90% OFF</h2>
+            <p class="slide-sub">Live Now on Fashion</p>
+            <button class="slide-btn">Shop Now</button>
+          </div>
+          <div class="slide-deco s1-deco"></div>
+        </div>
+        <div class="car-slide s2">
+          <div class="slide-txt">
+            <p class="slide-tag">Big Billion Days</p>
+            <h2>Pack Your Style</h2>
+            <p class="slide-sub">From ₹1,399 · Bags & Luggage</p>
+            <button class="slide-btn">Explore</button>
+          </div>
+          <div class="slide-deco s2-deco"></div>
+        </div>
+        <div class="car-slide s3">
+          <div class="slide-txt">
+            <p class="slide-tag">Mobiles Fest</p>
+            <h2>Up to 40% Off</h2>
+            <p class="slide-sub">Top Smartphones on Sale</p>
+            <button class="slide-btn">Buy Now</button>
+          </div>
+          <div class="slide-deco s3-deco"></div>
+        </div>
+        <div class="car-slide s4">
+          <div class="slide-txt">
+            <p class="slide-tag">Electronics Week</p>
+            <h2>Upto ₹5,000 Off</h2>
+            <p class="slide-sub">Laptops, TVs & More</p>
+            <button class="slide-btn">Browse</button>
+          </div>
+          <div class="slide-deco s4-deco"></div>
+        </div>
+      </div>
+      <button class="car-btn car-next" onclick="moveSlide(1)"><i class="fas fa-chevron-right"></i></button>
+      <div class="car-dots" id="carDots"></div>
+    </div>
+    <!-- Side Banners -->
+    <div class="side-banners">
+      <div class="side-banner sb1">
+        <p class="sb-title">Windows 11</p>
+        <p class="sb-sub">Meet the computer you can talk to</p>
+        <span class="sb-offer">Up to ₹5,000 Off*</span>
+      </div>
+      <div class="side-banner sb2">
+        <p class="sb-title">Beauty Picks</p>
+        <p class="sb-sub">Top brands, lowest prices</p>
+        <span class="sb-offer">Min 30% Off</span>
+      </div>
+    </div>
+  </div>
+  <!-- Carousel dots indicator strip -->
+  <div class="car-indicator-strip">
+    <div class="car-indicator-dots" id="indicatorDots"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     RECENTLY VIEWED / "STILL LOOKING FOR THESE"
+============================================================ -->
+<section class="looking-section">
+  <div class="looking-inner">
+    <h2 class="looking-title">Still looking for these?</h2>
+    <div class="looking-scroll-wrap">
+      <button class="scroll-arrow sa-left" onclick="scrollLooking(-1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="looking-scroll" id="lookingScroll"></div>
+      <button class="scroll-arrow sa-right" onclick="scrollLooking(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     BRAND SHOWCASE
+============================================================ -->
+<section class="brands-section">
+  <div class="brands-inner">
+    <h2 class="section-title">Top Brands</h2>
+    <div class="brands-grid" id="brandsGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     DEALS OF THE DAY
+============================================================ -->
+<section class="deals-section">
+  <div class="deals-inner">
+    <div class="section-header">
+      <h2 class="section-title">Deals of the Day</h2>
+      <div class="deal-timer-wrap">
+        <i class="fas fa-clock timer-icon"></i>
+        <span>Ends in: </span>
+        <span id="dealTimer" class="deal-timer">08:42:15</span>
+      </div>
+      <a href="#" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="deals-scroll-wrap">
+      <button class="scroll-arrow sa-left" onclick="scrollDeals(-1)"><i class="fas fa-chevron-left"></i></button>
+      <div class="deals-scroll" id="dealsScroll"></div>
+      <button class="scroll-arrow sa-right" onclick="scrollDeals(1)"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OFFER BANNER ROW
+============================================================ -->
+<section class="offer-row">
+  <div class="offer-row-inner">
+    <div class="offer-banner ob1" onclick="filterCat(null,'Fashion')">
+      <div class="ob-text"><h3>Min. 50% Off</h3><p>Fashion & Clothing</p></div>
+    </div>
+    <div class="offer-banner ob2" onclick="filterCat(null,'Home')">
+      <div class="ob-text"><h3>Under ₹999</h3><p>Home Essentials</p></div>
+    </div>
+    <div class="offer-banner ob3" onclick="filterCat(null,'Electronics')">
+      <div class="ob-text"><h3>Top Deals</h3><p>Electronics</p></div>
+    </div>
+    <div class="offer-banner ob4" onclick="filterCat(null,'Mobiles')">
+      <div class="ob-text"><h3>Upto 40% Off</h3><p>Smartphones</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MAIN PRODUCT GRID
+============================================================ -->
+<section class="products-section" id="productsSection">
+  <div class="products-inner">
+    <div class="prod-section-header">
+      <h2 class="section-title" id="productsTitle">All Products</h2>
+      <div class="prod-filters">
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="">Sort By</option>
+          <option value="priceLow">Price: Low → High</option>
+          <option value="priceHigh">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="discount">Biggest Discount</option>
+        </select>
+      </div>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CART SIDEBAR
+============================================================ -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <div class="cart-head-left">
+      <h3>My Cart</h3>
+      <span id="cartItemCount">(0 items)</span>
+    </div>
+    <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty" id="cartEmpty">
+      <i class="fas fa-shopping-cart"></i>
+      <p>Your cart is empty!</p>
+      <span>Add items to it now.</span>
+    </div>
+  </div>
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="price-summary">
+      <div class="ps-row"><span>Price (<span id="psQty">0</span> items)</span><span id="psPriceSub">₹0</span></div>
+      <div class="ps-row"><span>Discount</span><span class="green" id="psDiscount">–₹0</span></div>
+      <div class="ps-row"><span>Delivery Charges</span><span class="green">FREE</span></div>
+      <div class="ps-divider"></div>
+      <div class="ps-row ps-total"><span>Total Amount</span><span id="psTotal">₹0</span></div>
+      <p class="ps-savings">You will save <strong id="psSavings">₹0</strong> on this order</p>
+    </div>
+    <button class="place-order-btn" onclick="placeOrder()">PLACE ORDER</button>
+  </div>
+</aside>
+
+<!-- ============================================================
+     PRODUCT MODAL
+============================================================ -->
+<div class="modal-overlay" id="prodModalOverlay" onclick="closeProdModal()"></div>
+<div class="prod-modal" id="prodModal">
+  <button class="modal-close" onclick="closeProdModal()"><i class="fas fa-times"></i></button>
+  <div class="prod-modal-body" id="prodModalBody"></div>
+</div>
+
+<!-- ============================================================
+     LOGIN MODAL
+============================================================ -->
+<div class="modal-overlay" id="loginOverlay" onclick="toggleLoginModal()"></div>
+<div class="login-modal" id="loginModal">
+  <div class="lm-left">
+    <h2>Login</h2>
+    <p>Get access to your Orders, Wishlist and Recommendations</p>
+    <img src="https://static-assets-web.flixcart.com/fk-p-linchpin-web/fk-cp-zion/img/login_img_c4a81e.png" alt="login" onerror="this.style.display='none'"/>
+  </div>
+  <div class="lm-right">
+    <input type="text" id="loginInput" placeholder="Enter Email / Mobile Number"/>
+    <div class="lm-pass-row" id="lmPassRow" style="display:none">
+      <input type="password" id="loginPass" placeholder="Enter Password"/>
+    </div>
+    <button class="lm-continue-btn" onclick="handleLogin()">CONTINUE</button>
+    <p class="lm-terms">By continuing, you agree to Flipkart's <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.</p>
+    <hr class="lm-hr"/>
+    <button class="lm-new-btn" onclick="toggleLoginModal()">New to Flipkart? Create an account</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     TOAST
+============================================================ -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>ABOUT</h4>
+      <a href="#">Contact Us</a><a href="#">About Us</a><a href="#">Careers</a>
+      <a href="#">Flipkart Stories</a><a href="#">Press</a><a href="#">Corporate Information</a>
+    </div>
+    <div class="footer-col">
+      <h4>HELP</h4>
+      <a href="#">Payments</a><a href="#">Shipping</a>
+      <a href="#">Cancellation & Returns</a><a href="#">FAQ</a><a href="#">Report Infringement</a>
+    </div>
+    <div class="footer-col">
+      <h4>CONSUMER POLICY</h4>
+      <a href="#">Cancellation & Returns</a><a href="#">Terms of Use</a>
+      <a href="#">Security</a><a href="#">Privacy</a><a href="#">Sitemap</a>
+    </div>
+    <div class="footer-col">
+      <h4>GROUP COMPANIES</h4>
+      <a href="#">Myntra</a><a href="#">Cleartrip</a><a href="#">Shopsy</a>
+    </div>
+    <div class="footer-col">
+      <h4>SOCIAL</h4>
+      <a href="#"><i class="fab fa-facebook-square"></i> Facebook</a>
+      <a href="#"><i class="fab fa-twitter-square"></i> Twitter</a>
+      <a href="#"><i class="fab fa-youtube-square"></i> YouTube</a>
+      <a href="#"><i class="fab fa-instagram-square"></i> Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-left">
+      <span><i class="fas fa-shield-alt"></i> 100% Secure Payments</span>
+      <span>|</span>
+      <span><i class="fas fa-undo-alt"></i> Easy Returns</span>
+      <span>|</span>
+      <span><i class="fas fa-star"></i> 4.2 ★ Rated App</span>
+    </div>
+    <div class="footer-bottom-right">
+      <i class="fab fa-cc-visa"></i>
+      <i class="fab fa-cc-mastercard"></i>
+      <i class="fab fa-cc-paypal"></i>
+      <i class="fab fa-cc-amex"></i>
+    </div>
+  </div>
+  <div class="footer-copy">© 2024–25 Flipkart Clone. All rights reserved. Made with ❤️ in India.</div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
